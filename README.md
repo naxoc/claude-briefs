@@ -16,22 +16,31 @@ It works by maintaining a small set of markdown files that act as shared working
 
 Four markdown files:
 
-- **CURRENT.md** - The heart of it. What you're working on right now, next step, blockers. Claude reads this at the start of every session.
-- **PLAN.md** - The bigger picture. Phases, tasks, the full scope.
-- **PROGRESS.md** - What's done. Completed tasks, key decisions.
+- **CURRENT.md** - The heart of it. The one active task: context, the planned approach, a task list, and a session log. Claude reads this at the start of every session.
+- **BACKLOG.md** - The bigger picture. Up next, blocked, backlog, done.
+- **PROGRESS.md** - The long-term memory. Completed tasks with backstory, scope, and decisions.
 - **NOTES.md** - Things worth remembering across sessions.
 
-Two skills:
+Five skills, forming a lifecycle:
 
-- `/briefs-setup` - Creates the files. Asks where you want them.
-- `/briefs-work` - Starts a session. Reads where you left off, keeps Claude focused.
+- `/briefs-setup` - Creates the files. Asks where you want them. Run once per project.
+- `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it.
+- `/briefs-work` - Executor mode. Reads CURRENT.md, works the task list in order, ticks boxes as items are built *and verified*, logs deviations. It never declares the task done - that's yours.
+- `/briefs-done` - The close-out ceremony, run after **you** have reviewed and committed. Reviews the diff against the plan, drafts PR notes, archives to PROGRESS.md, resets CURRENT.md. Also does mid-task **checkpoints**: hand it a SHA for a finished slice and it writes the PROGRESS entry without closing the task.
+- `/briefs-health` - Audits the briefs when a project feels muddled or stalled, and drives a reprioritization.
+
+## The idea: plan expensive, execute cheap, close deliberately
+
+The lifecycle maps onto model economics. Planning is decision-dense but token-light - run `/briefs-plan` on your best model. Execution is token-heavy but decision-light *because the plan removed the decisions* - run `/briefs-work` sessions on a cheaper model, in fresh contexts. The review inside `/briefs-done` is where an expensive model earns its rate again, cheaply: checking a diff against a written plan costs far less than writing the code.
+
+The completion gate is the other half of the design. Work sessions record **progress** (ticked boxes mean "built and checked"); only `/briefs-done` records **completion**, and it refuses to archive code that hasn't been committed - so nothing gets declared finished before a human has actually reviewed it.
 
 ## Install
 
 Copy the skill folders into your Claude Code skills directory:
 
 ```bash
-cp -r briefs-setup briefs-work ~/.claude/skills/
+cp -r briefs-setup briefs-plan briefs-work briefs-done briefs-health ~/.claude/skills/
 ```
 
 ## Usage
@@ -42,21 +51,24 @@ In any project, run:
 /briefs-setup
 ```
 
-It'll ask where to put the briefs folder - in the project (`.briefs/`) or somewhere else (Obsidian vault, shared docs, wherever). Then it creates the files and saves the path so Claude remembers it.
+It'll ask where to put the briefs folder - in the project (`.briefs/`) or somewhere else (Obsidian vault, shared docs, wherever). Then it creates the files and saves the path so the other skills find it automatically.
 
-At the start of each work session:
+The loop for each task:
 
 ```
-/briefs-work
+/briefs-plan     # settle approach + decisions, on your strongest model
+/briefs-work     # execute - as many sessions as needed, any model
+                 # ...you review the diff and commit...
+/briefs-done     # review vs plan, PR notes, archive, reset
 ```
 
-Claude reads CURRENT.md, tells you where you left off, and asks if you want to pick up or start something new. From there it matches its behavior to the task - investigating, planning, doing, or reviewing - and checks in regularly instead of dumping walls of text.
+Small, obvious tasks can skip straight to `/briefs-work` - the skill knows a typo fix doesn't need an architecture document.
 
 ## Why
 
-LLMs are eager. They'll generate 200 lines of code when you asked a question. They'll refactor things you didn't ask about. They'll propose solutions before understanding the problem.
+LLMs are eager. They'll generate 200 lines of code when you asked a question. They'll refactor things you didn't ask about. And they'll happily declare a task finished before you've reviewed a single line.
 
-Briefs fixes this by giving Claude (and you) a shared sense of "where are we" and "what's next". It's a focusing tool for both sides of the conversation.
+Briefs fixes this by giving Claude (and you) a shared sense of "where are we" and "what's next" - and by separating *progress* (Claude's to record) from *completion* (yours to grant).
 
 ## License
 
