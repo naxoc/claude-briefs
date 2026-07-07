@@ -45,13 +45,11 @@ If `.briefs/` was chosen inside the project, store the absolute path anyway for 
 ```markdown
 # Current Task
 
-**Phase:** Exploring
-
 ## Context
 [Anything needed to pick this back up cold. Ask the user for context about the current task, and save it here.]
 
-## Tasks
-[Break down the current phase into actionable tasks]
+## Next move
+[One concrete next step]
 - [ ] Task
 ```
 
@@ -62,13 +60,21 @@ If `.briefs/` was chosen inside the project, store the absolute path anyway for 
 ## Goal
 [One sentence: what is this project building/solving?]
 
-## Phase 1:
-- [ ] Task 1
-- [ ] Task 2
+---
 
-## Phase 2:
-- [ ] Task 1
-- [ ] Task 2
+## Up next
+[Max 3 items — what's actually happening now]
+- [ ] Task
+
+## Blocked
+[Items waiting on external input — include reason and date blocked]
+
+## Backlog
+[Everything else that needs doing, in rough priority order]
+- [ ] Task
+
+# Done
+[Flat list of completed items — no detail, that lives in PROGRESS.md]
 ```
 
 **6. Create PROGRESS.md**

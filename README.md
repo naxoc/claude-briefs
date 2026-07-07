@@ -21,17 +21,18 @@ Four markdown files:
 - **PROGRESS.md** - What's done. Completed tasks, key decisions.
 - **NOTES.md** - Things worth remembering across sessions.
 
-Two skills:
+Three skills:
 
 - `/briefs-setup` - Creates the files. Asks where you want them.
 - `/briefs-work` - Starts a session. Reads where you left off, keeps Claude focused.
+- `/briefs-health` - Audits the briefs when a project feels muddled or stalled, and drives a reprioritization.
 
 ## Install
 
 Copy the skill folders into your Claude Code skills directory:
 
 ```bash
-cp -r briefs-setup briefs-work ~/.claude/skills/
+cp -r briefs-setup briefs-work briefs-health ~/.claude/skills/
 ```
 
 ## Usage

@@ -26,13 +26,23 @@ Keeps sessions focused. One task at a time, always know the next step.
 ## File Updates
 
 Update the briefs files at these moments:
-- **CURRENT.md** - After completing a step, hitting a blocker, or changing direction. Always keep it reflecting the actual state.
-- **PROGRESS.md** - After completing a task. Keep entries concise.
-- **PLAN.md** - When tasks are added, completed, or reprioritized.
+- **CURRENT.md** - After completing a step, hitting a blocker, or changing direction. Always keep it reflecting the actual state. Include enough context (bug descriptions, query results, decision rationale) that a fresh session could pick up without re-investigating.
+- **PROGRESS.md** - When completing a task, archive the good stuff from CURRENT.md here as a dated entry. Preserve the backstory: what the bug/problem was, what was tried, key decisions and why, scope/numbers, what was done. This is the project's long-term memory — use headings so entries are foldable in Obsidian. Then reset CURRENT.md for the next task. If code was written, ask for the commit SHA before writing the entry. Format:
+  ```
+  ### Task name (YYYY-MM-DD)
+  Commit: abc1234
+  What was done and why.
+  **Scope:** numbers, rows affected, files changed, etc.
+  **Key decisions:** why X over Y.
+  ```
+- **PLAN.md** - When tasks are added, completed, or reprioritized. Maintain these sections: `## Up next` (max 3 actionable items), `## Blocked` (items waiting on external input — label why and when), `## Backlog` (everything else, no size limit), `# Done` at the bottom (flat list, no detail — detail lives in PROGRESS.md).
 - **NOTES.md** - When you learn something worth remembering across sessions.
 
 ## Rules
 
-- One task at a time. The PLAN can be huge but we always know the next step because it's in CURRENT.md.
+- Never update briefs files unless explicitly asked. Never suggest updating them mid-session or at the end of a task. The user owns the briefs and will ask when they want help. If the user asks you to update them then it is of course fine.
+
+
+- One task at a time. CURRENT.md holds exactly one active task. If you're tempted to add a second, put it in `## Up next` in PLAN.md instead. `## Up next` must stay short (max 3 items) — anything beyond that goes in `## Backlog`. If Up next has more than 3 items, mention it and suggest running `/briefs-health` to reprioritize before diving in.
 - Don't use numbered lists unless absolutely necessary. They make reordering painful.
 - Keep all output concise. If you're writing more than a screenful, stop and ask if the user wants the rest.
