@@ -24,7 +24,7 @@ Four markdown files:
 Five skills, forming a lifecycle:
 
 - `/briefs-setup` - Creates the files. Asks where you want them. Run once per project.
-- `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it.
+- `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it. If CURRENT.md is busy, it stages the plan in `queue/` instead - so you can plan the next task with a strong model while a cheaper one executes the current task in another session.
 - `/briefs-work` - Executor mode. Reads CURRENT.md, works the task list in order, ticks boxes as items are built *and verified*, logs deviations. It never declares the task done - that's yours.
 - `/briefs-done` - The close-out ceremony, run after **you** have reviewed and committed. Reviews the diff against the plan, drafts PR notes, archives to PROGRESS.md, resets CURRENT.md. Also does mid-task **checkpoints**: hand it a SHA for a finished slice and it writes the PROGRESS entry without closing the task.
 - `/briefs-health` - Audits the briefs when a project feels muddled or stalled, and drives a reprioritization.
@@ -34,6 +34,8 @@ Five skills, forming a lifecycle:
 The lifecycle maps onto model economics. Planning is decision-dense but token-light - run `/briefs-plan` on your best model. Execution is token-heavy but decision-light *because the plan removed the decisions* - run `/briefs-work` sessions on a cheaper model, in fresh contexts. The review inside `/briefs-done` is where an expensive model earns its rate again, cheaply: checking a diff against a written plan costs far less than writing the code.
 
 The completion gate is the other half of the design. Work sessions record **progress** (ticked boxes mean "built and checked"); only `/briefs-done` records **completion**, and it refuses to archive code that hasn't been committed - so nothing gets declared finished before a human has actually reviewed it.
+
+The `queue/` folder makes the pipeline overlap: plan task N+1 while task N executes. Every plan is stamped with the commit it was planned against, and promotion (by `/briefs-done` after close-out, or `/briefs-work` on an empty CURRENT.md) re-verifies the plan's file references against the code as it stands - superficial drift gets fixed inline; structural drift sends the plan back to `/briefs-plan` instead of letting the executor improvise.
 
 ## Install
 

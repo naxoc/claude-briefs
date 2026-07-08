@@ -112,8 +112,12 @@ Branch:
 # Pull request notes
 ```
 
-Then tell the user what was archived and, if `## Up next` has an obvious
-candidate, suggest `/briefs-plan` for it.
+Then tell the user what was archived. If `queue/` has staged plans, list them
+and offer to promote one into CURRENT.md now (move the content, delete the
+queue file, add the task to BACKLOG.md's `## Up next` if missing) — noting
+that the next `/briefs-work` session re-verifies the plan against current code
+before executing. Otherwise, if `## Up next` has an obvious candidate, suggest
+`/briefs-plan` for it.
 
 ## File rules for this skill
 

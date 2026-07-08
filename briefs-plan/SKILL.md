@@ -29,8 +29,13 @@ it predates the rename — treat PLAN.md as BACKLOG.md and offer to `mv` it.
 - If CURRENT.md already has an active task with an empty/thin `# Approach`, offer to plan that.
 - Otherwise propose the top of BACKLOG.md's `## Up next`.
 
-If CURRENT.md holds a *different* in-flight task, stop — one task at a time.
-Suggest finishing it (`/briefs-done`) or explicitly parking it first.
+If CURRENT.md holds a *different* in-flight task, offer to **plan ahead**:
+the plan is written to `queue/<task-slug>.md` in the briefs folder (same
+format as CURRENT.md; `mkdir -p` the queue dir) instead of CURRENT.md, and
+gets promoted when the active task closes out. This is how the user plans the
+next task with a strong model while a cheaper one executes the current task in
+another session. In queue mode, **don't touch BACKLOG.md** — the executing
+session may be writing it; promotion handles the bookkeeping later.
 
 ## Step 3: Investigate — cheaply
 
@@ -67,8 +72,9 @@ Branch: `<branch>`
 <the user's framing: why this task exists, constraints, links, opinions>
 
 # Approach
-*Planned <date> with <model>; execution may run on a cheaper model. Decisions
-below are settled with the user — do not relitigate them.*
+*Planned <date> with <model> against commit <short-sha>; execution may run on
+a cheaper model. Decisions below are settled with the user — do not relitigate
+them.*
 
 ## Decisions (settled)
 - <each decision from the interview, stated as a rule, with the chosen option>
@@ -101,6 +107,9 @@ Quality bar for the Approach:
 - **Named siblings to mirror** for every new file/test.
 - **Settled decisions stated as rules**, so the executor cannot mistake them for suggestions.
 - If part of the plan says "check X first", you haven't finished planning — go check X now.
+- The commit stamp (`git rev-parse --short HEAD`) is what makes plan rot
+  detectable later — queued plans especially can go stale while another task
+  rewrites the code they reference.
 
 ## Step 6: Update BACKLOG.md and hand off
 
@@ -110,9 +119,16 @@ Quality bar for the Approach:
   suggest natural checkpoint splits (e.g. backend session → user reviews +
   commits → frontend session).
 
+**Queue mode instead:** skip BACKLOG.md; tell the user the plan is staged at
+`queue/<slug>.md` and will be offered for promotion when `/briefs-done` closes
+the active task (or by `/briefs-work` when CURRENT.md is free). The promoting
+session re-verifies the plan against the code as it stands then.
+
 ## File rules for this skill
 
-- **CURRENT.md**: full write access — that's the deliverable.
-- **BACKLOG.md**: may add/move the planned task within `## Up next` / `## Backlog`.
+- **CURRENT.md**: full write access — that's the deliverable. In queue mode:
+  don't touch it; write `queue/<slug>.md` instead.
+- **BACKLOG.md**: may add/move the planned task within `## Up next` /
+  `## Backlog`. In queue mode: don't touch it.
 - **PROGRESS.md**: never touch. Only `/briefs-done` writes there.
 - **NOTES.md**: may append genuinely reusable learnings discovered while investigating.
