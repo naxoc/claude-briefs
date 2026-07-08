@@ -16,7 +16,8 @@ Check these in order:
 
 ## Step 2: Read all four files in parallel
 
-CURRENT.md, BACKLOG.md, PROGRESS.md, NOTES.md
+CURRENT.md, BACKLOG.md, PROGRESS.md, NOTES.md — plus any staged plans in
+`queue/`.
 
 If the folder has a PLAN.md but no BACKLOG.md, it predates the rename — treat
 PLAN.md as BACKLOG.md and offer to `mv` it.
@@ -39,6 +40,10 @@ PLAN.md as BACKLOG.md and offer to `mv` it.
 
 ### PROGRESS.md
 - Recent entries? If CURRENT.md shows active work but PROGRESS.md hasn't been touched in a while, tasks are probably finishing without `/briefs-done` — completed work is evaporating instead of being archived.
+
+### queue/ (staged plans)
+- Any plan whose "planned against commit" stamp is far behind HEAD, or that's weeks old? Flag likely plan rot — it may need a `/briefs-plan` refresh instead of promotion.
+- A queue growing while nothing gets promoted is planning as procrastination — worth naming.
 
 ## Step 4: Report
 

@@ -23,6 +23,19 @@ PLAN.md as BACKLOG.md and offer to `mv` it.
 the first unchecked item in `# Task list` and any recent `# Log` entries — and
 ask: **"Pick up where we left off, or start something new?"**
 
+If CURRENT.md is empty but `queue/` has staged plans, offer to promote one:
+move its content into CURRENT.md, delete the queue file, add the task to
+BACKLOG.md's `## Up next` if missing — then **re-verify before executing**:
+
+- Check the plan's named files, functions, and patterns still exist as
+  described (the Approach header says which commit it was planned against —
+  `git diff --stat <that-sha>..HEAD` shows what moved underneath it).
+- **Superficial drift** (file moved, rename, shifted line numbers): fix the
+  plan's references inline, note it in `# Log`, proceed.
+- **Structural drift** (a pattern to mirror was refactored away, a settled
+  decision conflicts with current reality): stop and tell the user the plan
+  needs a `/briefs-plan` pass — do not improvise around a broken plan.
+
 **Step 3:** Check the shape of the task:
 - **Approach is filled in** → execute it (see below).
 - **No Approach and the task is non-trivial** (multiple files, design choices,
