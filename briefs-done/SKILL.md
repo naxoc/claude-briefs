@@ -1,6 +1,6 @@
 ---
 name: briefs-done
-description: "Close out the active task: review the result against the plan, write the PR notes, archive to PROGRESS.md, and reset CURRENT.md. Run after you've reviewed and committed the work."
+description: "Close out the active task: review the result against the plan, archive to PROGRESS.md, and reset CURRENT.md. Run after you've reviewed and committed the work."
 ---
 
 # Briefs: Close Out a Task (or Checkpoint It)
@@ -55,12 +55,13 @@ entry as a known limitation).
 
 If it's clean, say so in one line and move on.
 
-## Step 3: Pull request notes
+## Step 3: Review notes
 
-Consolidate `# Pull request notes` in CURRENT.md into text the user can paste
-into a PR description: what changed, why, key decisions, what to test manually.
-Show it to the user. (Draft text only — never push, never create the PR unless
-the user explicitly asks and the project rules allow it.)
+Skim `# Review notes` in CURRENT.md — anything a reviewer or future reader
+needs (surprising changes, migration notes, manual test steps) gets folded
+into the PROGRESS entry in step 4. If the user asks for a PR description,
+build it from these notes: what changed, why, key decisions, what to test
+manually. (Draft text only — never push, never create the PR.)
 
 ## Step 4: Write the PROGRESS.md entry
 
@@ -109,7 +110,7 @@ Branch:
 
 # Log
 
-# Pull request notes
+# Review notes
 ```
 
 Then tell the user what was archived. If `queue/` has staged plans, list them

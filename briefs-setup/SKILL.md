@@ -65,7 +65,7 @@ Branch:
 
 # Log
 
-# Pull request notes
+# Review notes
 ```
 
 If the user already has an active task, offer to fill in `Working on:` and

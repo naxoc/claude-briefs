@@ -98,7 +98,7 @@ paragraphs of description>
 # Log
 <empty — the executing session appends dated notes here>
 
-# Pull request notes
+# Review notes
 <empty — filled during execution/review with what a reviewer needs to know>
 ```
 
