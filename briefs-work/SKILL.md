@@ -76,7 +76,7 @@ user, via `/briefs-done`, records completion.**
     When the user hands you a commit SHA for finished subtask work, record it
     here too ("backend committed as abc1234") and mention that
     `/briefs-done` can checkpoint it into PROGRESS.md without closing the task.
-  - Add reviewer-relevant facts to `# Pull request notes` as you create them
+  - Add reviewer-relevant facts to `# Review notes` as you create them
     (surprising changes, migration notes, things to test manually).
   - **Never** reset CURRENT.md, remove the task, or write anything that
     declares the task finished. Even with every box ticked, the task is

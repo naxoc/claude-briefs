@@ -26,7 +26,7 @@ Five skills, forming a lifecycle:
 - `/briefs-setup` - Creates the files. Asks where you want them. Run once per project.
 - `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it. If CURRENT.md is busy, it stages the plan in `queue/` instead - so you can plan the next task with a strong model while a cheaper one executes the current task in another session.
 - `/briefs-work` - Executor mode. Reads CURRENT.md, works the task list in order, ticks boxes as items are built *and verified*, logs deviations. It never declares the task done - that's yours.
-- `/briefs-done` - The close-out ceremony, run after **you** have reviewed and committed. Reviews the diff against the plan, drafts PR notes, archives to PROGRESS.md, resets CURRENT.md. Also does mid-task **checkpoints**: hand it a SHA for a finished slice and it writes the PROGRESS entry without closing the task.
+- `/briefs-done` - The close-out ceremony, run after **you** have reviewed and committed. Reviews the diff against the plan, archives to PROGRESS.md, resets CURRENT.md. (It can draft a PR description from the accumulated review notes, but only if you ask.) Also does mid-task **checkpoints**: hand it a SHA for a finished slice and it writes the PROGRESS entry without closing the task.
 - `/briefs-health` - Audits the briefs when a project feels muddled or stalled, and drives a reprioritization.
 
 ## The idea: plan expensive, execute cheap, close deliberately
@@ -61,7 +61,7 @@ The loop for each task:
 /briefs-plan     # settle approach + decisions, on your strongest model
 /briefs-work     # execute - as many sessions as needed, any model
                  # ...you review the diff and commit...
-/briefs-done     # review vs plan, PR notes, archive, reset
+/briefs-done     # review vs plan, archive, reset
 ```
 
 Small, obvious tasks can skip straight to `/briefs-work` - the skill knows a typo fix doesn't need an architecture document.
