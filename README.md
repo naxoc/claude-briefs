@@ -21,14 +21,46 @@ Four markdown files:
 - **PROGRESS.md** - The long-term memory. Completed tasks with backstory, scope, and decisions.
 - **NOTES.md** - Things worth remembering across sessions.
 
+Plus a `queue/` folder when you plan ahead - staged plans waiting for the current
+task to close.
+
 Six skills, forming a lifecycle:
 
 - `/briefs-setup` - Creates the files. Asks where you want them. Run once per project.
-- `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it. If CURRENT.md is busy, it stages the plan in `queue/` instead - so you can plan the next task with a strong model while a cheaper one executes the current task in another session.
+- `/briefs-plan` - Architect mode. Investigates the codebase (delegating the bulk reading to cheap subagents), settles the open decisions with you, and writes a complete Approach into CURRENT.md - precise enough that a cheaper model can execute it without judgement calls. If CURRENT.md is busy, it stages the plan in `queue/` instead.
 - `/briefs-work` - Executor mode. Reads CURRENT.md, works the task list in order, ticks boxes as items are built *and verified*, logs deviations. It never declares the task done - that's yours.
 - `/briefs-done` - The close-out ceremony, run after **you** have reviewed and committed. Reviews the diff against the plan, archives to PROGRESS.md, resets CURRENT.md. (It can draft a PR description from the accumulated review notes, but only if you ask.) Also does mid-task **checkpoints**: hand it a SHA for a finished slice and it writes the PROGRESS entry without closing the task.
 - `/briefs-health` - Audits the briefs when a project feels muddled or stalled, and drives a reprioritization. Structural, not editorial: it asks whether the *system* is working - are tasks getting closed, is planning happening, is a queue rotting.
 - `/briefs-groom` - Walks BACKLOG.md item by item with you when the list has grown long enough that you skim past it. Verifies what it can against PROGRESS.md and the code - items that shipped but were never removed, titles their own bodies contradict, duplicates - and asks about the rest rather than guessing. It never deletes on its own judgement.
+
+## What a brief looks like
+
+CURRENT.md, mid-task (abridged - `# Context` and `# Review notes` omitted):
+
+```markdown
+Working on: **Paragraph builders — pull quotes**
+Branch: `add/ncr-migration`
+
+# Approach
+## Decisions (settled)
+- **`core/pullquote`, via NMT's `get_quote()`.** Compared both blocks on a
+  scratch page: pullquote renders large and italic, quote has a left border.
+- **Pass the quote with its outer `<p>` stripped.** `get_quote()` hardcodes a
+  `<p>` wrapper, and zero of the 4,767 values are plain text - passing source
+  HTML through unchanged yields `<p><p>…</p></p>` every time.
+
+# Task list
+- [x] `Format::quote_block()` emits `core/pullquote`
+- [ ] Attribution extracted into `<cite>` - 1,474 of 4,767
+
+# Log
+- Blocked at the article gate: `body` is mapped *after* `field_paragraphs` and
+  overwrites it. 30,269 of 30,410 articles affected. Needs a decision.
+```
+
+The *reasons* are the point. Without "compared both blocks on a scratch page",
+the next session relitigates the choice - and `core/quote` looks like the obvious
+pick from the name alone.
 
 ## The idea: plan expensive, execute cheap, close deliberately
 
@@ -43,7 +75,7 @@ The `queue/` folder makes the pipeline overlap: plan task N+1 while task N execu
 Copy the skill folders into your Claude Code skills directory:
 
 ```bash
-cp -r briefs-setup briefs-plan briefs-work briefs-done briefs-health ~/.claude/skills/
+cp -r briefs-* ~/.claude/skills/
 ```
 
 ## Usage
