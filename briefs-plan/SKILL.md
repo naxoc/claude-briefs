@@ -27,14 +27,18 @@ it predates the rename — treat PLAN.md as BACKLOG.md and offer to `mv` it.
 
 - If the user named a task, use it.
 - If CURRENT.md already has an active task with an empty/thin `# Approach`, offer to plan that.
-- Otherwise propose the top of BACKLOG.md's `## Up next`.
+- Otherwise propose the top item of BACKLOG.md's `# Backlog` — it is roughly
+  ordered, so the top few are what matters next.
 
 If CURRENT.md holds a *different* in-flight task, offer to **plan ahead**:
 the plan is written to `queue/<task-slug>.md` in the briefs folder (same
 format as CURRENT.md; `mkdir -p` the queue dir) instead of CURRENT.md, and
 gets promoted when the active task closes out. This is how the user plans the
 next task with a strong model while a cheaper one executes the current task in
-another session. In queue mode, **don't touch BACKLOG.md** — the executing
+another session. In queue mode, **add one line to the backlog item the plan came
+from** — `*Planned 2026-08-05 → `queue/<slug>.md`*` — so the item says a plan
+exists and where. Without it the queued plan is invisible from the list it came
+out of. Otherwise **don't touch BACKLOG.md** — the executing
 session may be writing it; promotion handles the bookkeeping later.
 
 ## Step 3: Investigate — cheaply
@@ -113,7 +117,10 @@ Quality bar for the Approach:
 
 ## Step 6: Update BACKLOG.md and hand off
 
-- Ensure the task appears in BACKLOG.md `## Up next` (add it if the user brought it fresh).
+- Ensure the task appears in BACKLOG.md's `# Backlog` (add it if the user
+  brought it fresh). Write new items as `## Title` followed by a `*tag*` line;
+  if the file still uses `- [ ]` checkbox items, match whatever is already there
+  rather than mixing two styles in one file.
 - Tell the user: review the Approach, then start execution with `/briefs-work`
   — in a fresh session, on a cheaper model if they want. For larger plans,
   suggest natural checkpoint splits (e.g. backend session → user reviews +
@@ -128,7 +135,7 @@ session re-verifies the plan against the code as it stands then.
 
 - **CURRENT.md**: full write access — that's the deliverable. In queue mode:
   don't touch it; write `queue/<slug>.md` instead.
-- **BACKLOG.md**: may add/move the planned task within `## Up next` /
-  `## Backlog`. In queue mode: don't touch it.
+- **BACKLOG.md**: may add/move the planned task within `# Backlog` /
+  `# Backlog`. In queue mode: add only the one-line pointer to the source item.
 - **PROGRESS.md**: never touch. Only `/briefs-done` writes there.
 - **NOTES.md**: may append genuinely reusable learnings discovered while investigating.

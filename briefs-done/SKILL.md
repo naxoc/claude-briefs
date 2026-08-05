@@ -66,33 +66,64 @@ manually. (Draft text only — never push, never create the PR.)
 ## Step 4: Write the PROGRESS.md entry
 
 **Checkpoint mode:** add a short dated entry at the top of PROGRESS.md —
-`### <Task name> — checkpoint: <slice> (YYYY-MM-DD)` with the `Commit:` line
+`## <Task name> — checkpoint: <slice> (YYYY-MM-DD HH:MM)` with the `Commit:` line
 and a few lines on what the slice covers. Note the SHA in CURRENT.md's `# Log`
 too, then **stop here** — no BACKLOG sweep, no reset; the task continues.
 The final close-out entry summarizes the whole task and references its
 checkpoints rather than repeating them.
+
+**Get the timestamp from the clock, not from memory:** run
+`date +"%Y-%m-%d %H:%M"` and use what it returns. A model guessing at the time
+writes a plausible wrong one, which is worse than omitting it — entries are read
+later to reconstruct what happened in what order.
 
 **Close-out mode:** add a dated entry at the top of PROGRESS.md, preserving
 the backstory — this is the project's long-term memory, and CURRENT.md is
 about to be wiped. Use headings so entries fold in Obsidian:
 
 ```markdown
-### <Task name> (YYYY-MM-DD)
+## <Task name> (YYYY-MM-DD HH:MM)
 Commit: <sha(s)>
 <What was done and why — including the problem/bug backstory from # Context.>
 **Scope:** <numbers: files changed, rows affected, endpoints added…>
 **Key decisions:** <why X over Y — lift these from ## Decisions (settled)>
 **Deviations:** <from # Log, if any — with the accepted-gap notes from step 2>
+**How it was tested:** <the fixtures and commands, copy-pasteable>
 ```
+
+**Carry the test instructions across.** If CURRENT.md's Approach names fixtures
+or commands — specific IDs, a reset recipe, a verification query — copy them into
+the entry as a runnable block, with the one-line reason each fixture was chosen:
+
+```sh
+just --justfile=<path> reset
+<command> 172942   # 4 images + 4 text, quote dropped
+<command> 173294   # regression — must stay 3,908 bytes
+```
+
+They are expensive to rediscover: someone picked those IDs because they exercise
+a specific path, and CURRENT.md is about to be wiped. Include the *expected*
+result where there is one — "3,908 bytes", not "check it looks right" — so the
+next person can tell pass from fail without rerunning the original reasoning.
+Note any path the fixtures could **not** cover, and why.
 
 Anything in `# Log` or the session that's reusable beyond this task (gotchas,
 commands, references) goes to NOTES.md instead of dying with the reset.
 
 ## Step 5: Sweep BACKLOG.md
 
-- Move the task to `# Done` (one flat line — detail lives in PROGRESS.md).
-- Remove it from `## Up next`; ask if anything from `## Backlog` should be
-  promoted to keep `## Up next` at 1–3 real items.
+- **Delete the finished item.** Do not copy it to a `# Done` list: PROGRESS.md is
+  the record of completed work, and a second hand-maintained copy in BACKLOG.md
+  only drifts from it.
+- Ask whether anything deeper in `# Backlog` should move up now that this is
+  finished.
+- **Backlogs come in two shapes.** Newer ones write each item as a `##` heading
+  with a `*tag*` line; older ones use `- [ ]` checkbox items with indented
+  continuation lines. Treat both as items. **Don't convert the file here** — a
+  close-out is the wrong moment for text surgery on months of context. If it is
+  the older shape, add **one line** at the very end of your report: *"BACKLOG.md
+  uses the older checkbox format — `/briefs-health` can convert it."* Say it once
+  and drop it; a repeated nag is worse than the old format.
 
 ## Step 6: Reset CURRENT.md
 
@@ -115,15 +146,17 @@ Branch:
 
 Then tell the user what was archived. If `queue/` has staged plans, list them
 and offer to promote one into CURRENT.md now (move the content, delete the
-queue file, add the task to BACKLOG.md's `## Up next` if missing) — noting
+queue file, remove the `*Planned … → queue/<slug>.md*` line from the backlog
+item now that the plan is live, add the task to BACKLOG.md's `# Backlog` if
+missing) — noting
 that the next `/briefs-work` session re-verifies the plan against current code
-before executing. Otherwise, if `## Up next` has an obvious candidate, suggest
+before executing. Otherwise, if the top of `# Backlog` has an obvious candidate, suggest
 `/briefs-plan` for it.
 
 ## File rules for this skill
 
 - **PROGRESS.md**: this skill is its sole writer.
 - **CURRENT.md**: full access — consolidate, then reset.
-- **BACKLOG.md**: move the finished task to `# Done`; reprioritize `## Up next`
+- **BACKLOG.md**: delete the finished task; reorder `# Backlog`
   only with the user's answer, not unilaterally.
 - **NOTES.md**: may append learnings rescued from the reset.
