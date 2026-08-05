@@ -74,36 +74,63 @@ the Approach.
 
 **5. Create BACKLOG.md**
 ```markdown
-# Backlog
-
-## Goal
+# Goal
 [One sentence: what is this project building/solving?]
 
 ---
 
-## Up next
-[Max 3 items — what's actually happening now]
-- [ ] Task
+# Blocked
+[Waiting on someone outside the project. Each says who, and since when.]
 
-## Blocked
-[Items waiting on external input — include reason and date blocked]
+# Backlog
+[Everything that needs doing, roughly ordered — the top few are what matters
+next, the rest is a holding pen.]
 
-## Backlog
-[Everything else that needs doing, in rough priority order]
-- [ ] Task
+## One item, as a heading
+*tag · optional metadata*
+
+Prose, measurements, links, sub-bullets — whatever the item needs.
 
 # Done
-[Flat list of completed items — no detail, that lives in PROGRESS.md]
+Completed work lives in **PROGRESS.md** — what was built, why, and the commit.
+This file is for what is still outstanding.
 ```
+
+**No `# Backlog` title at the top.** The filename says it, and a `# Backlog`
+containing a `## Backlog` reads as though one nests inside the other. Sections are
+`#`, items are `##`.
+
+**Items are `##` headings, not checkboxes.** A backlog item grows: measurements,
+a settled decision, a correction, the reason something was deferred. Checkbox
+list items fight that — continuation lines need a hanging indent, and the whole
+thing renders as one bullet no matter how long it gets. Headings fold in Obsidian,
+appear in the outline panel, and can be linked to as
+`[[BACKLOG#One item, as a heading]]`.
+
+The checkbox instinct is right for CURRENT.md's `# Task list`, where an item
+really is a thing you tick within one session. It is wrong here, where an item is
+a small document that may sit for weeks.
+
+**Completed items are deleted, not listed.** PROGRESS.md already records what was
+built, when, and with which commit; a `# Done` list in the backlog is a second
+copy that drifts. Keep the `# Done` heading as a one-line pointer so a reader
+knows where the history went.
+
+**Older briefs use `- [ ]` checkbox items** with indented continuation lines. Both
+shapes are readable; the other briefs skills handle either. Don't convert an
+existing file just because you are passing through — but do write new items as
+headings, and keep one file to one style.
 
 **6. Create PROGRESS.md**
 ```markdown
-# Progress
-
 [Completed tasks, newest first. Written by /briefs-done — one foldable entry
-per task: `### Task name (YYYY-MM-DD)`, commit SHA, what/why, scope, key
-decisions.]
+per task: `## Task name (YYYY-MM-DD HH:MM)`, commit SHA, what/why, scope, key
+decisions, and the fixtures and commands it was tested with.]
 ```
+
+**No `# Progress` title**, for the same reason BACKLOG.md has none: the filename
+says it, and a title wrapping every entry makes the entries `###` for no gain.
+Entries are `##`, so they are top-level siblings and fold cleanly.
 
 **7. Create NOTES.md**
 ```markdown

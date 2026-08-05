@@ -25,7 +25,7 @@ ask: **"Pick up where we left off, or start something new?"**
 
 If CURRENT.md is empty but `queue/` has staged plans, offer to promote one:
 move its content into CURRENT.md, delete the queue file, add the task to
-BACKLOG.md's `## Up next` if missing — then **re-verify before executing**:
+BACKLOG.md's `# Backlog` if missing — then **re-verify before executing**:
 
 - Check the plan's named files, functions, and patterns still exist as
   described (the Approach header says which commit it was planned against —
@@ -58,7 +58,7 @@ BACKLOG.md's `## Up next` if missing — then **re-verify before executing**:
   change something under `## Decisions (settled)`, stop and ask instead.
 - Respect `## Hard rules for the implementing session` absolutely.
 - If the user asks for something outside the active task, add it to BACKLOG.md
-  (under `## Backlog`) rather than expanding the session's scope — unless the
+  (under `# Backlog`) rather than expanding the session's scope — unless the
   user explicitly says to switch.
 
 ## File rules — what this skill may and may not write
@@ -81,7 +81,7 @@ user, via `/briefs-done`, records completion.**
   - **Never** reset CURRENT.md, remove the task, or write anything that
     declares the task finished. Even with every box ticked, the task is
     "awaiting review" — say exactly that, and point the user at `/briefs-done`.
-- **BACKLOG.md** — may append newly discovered work to `## Backlog`. Nothing else.
+- **BACKLOG.md** — may append newly discovered work to `# Backlog`. Nothing else.
 - **PROGRESS.md** — never touch. Only `/briefs-done` writes there.
 - **NOTES.md** — may append reusable learnings (gotchas, commands, references).
 
@@ -99,7 +99,7 @@ committed." Do not celebrate completion; that's the user's call.
 ## Rules
 
 - One task at a time. CURRENT.md holds exactly one active task. If you're
-  tempted to add a second, put it in BACKLOG.md instead. `## Up next` must stay
+  tempted to add a second, put it in BACKLOG.md instead. CURRENT.md must stay
   short (max 3 items) — if it has more, mention it and suggest `/briefs-health`.
 - Keep output concise. Report outcomes and load-bearing findings, not narration.
 - Don't use numbered lists in the briefs files unless order truly matters —
