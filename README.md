@@ -38,29 +38,33 @@ Six skills, forming a lifecycle:
 CURRENT.md, mid-task (abridged - `# Context` and `# Review notes` omitted):
 
 ```markdown
-Working on: **Paragraph builders — pull quotes**
-Branch: `add/ncr-migration`
+Working on: **Quote paragraphs → Gutenberg blocks**
+Branch: `add/paragraph-builders`
 
 # Approach
 ## Decisions (settled)
-- **`core/pullquote`, via NMT's `get_quote()`.** Compared both blocks on a
-  scratch page: pullquote renders large and italic, quote has a left border.
-- **Pass the quote with its outer `<p>` stripped.** `get_quote()` hardcodes a
-  `<p>` wrapper, and zero of the 4,767 values are plain text - passing source
-  HTML through unchanged yields `<p><p>…</p></p>` every time.
+- **`core/pullquote`, not `core/quote`.** Compared both on a scratch page: this
+  theme renders pullquote large and italic, quote with a left border. The design
+  calls for the former.
+- **Strip the source's outer `<p>` before handing it over.** The block helper
+  hardcodes its own `<p>` wrapper, and *zero* of the 4,767 source values are
+  plain text - passing them through unchanged yields `<p><p>…</p></p>` every
+  time.
 
 # Task list
-- [x] `Format::quote_block()` emits `core/pullquote`
-- [ ] Attribution extracted into `<cite>` - 1,474 of 4,767
+- [x] Formatter emits `core/pullquote`
+- [ ] Trailing attribution extracted into `<cite>` - 1,474 of 4,767 match
 
 # Log
-- Blocked at the article gate: `body` is mapped *after* `field_paragraphs` and
-  overwrites it. 30,269 of 30,410 articles affected. Needs a decision.
+- Blocked at the second gate: `body` is mapped *after* the paragraph field and
+  overwrites it. 30,269 of 30,410 records affected. Needs a decision before I
+  continue.
 ```
 
-The *reasons* are the point. Without "compared both blocks on a scratch page",
-the next session relitigates the choice - and `core/quote` looks like the obvious
-pick from the name alone.
+The *reasons* are the point. Without "compared both on a scratch page", the next
+session relitigates the choice - and `core/quote` looks like the obvious pick
+from the name alone. The blocker in the log is the other half: the executing
+session stopped and wrote down what it found rather than guessing.
 
 ## The idea: plan expensive, execute cheap, close deliberately
 

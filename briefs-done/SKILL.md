@@ -97,8 +97,8 @@ the entry as a runnable block, with the one-line reason each fixture was chosen:
 
 ```sh
 just --justfile=<path> reset
-<command> 172942   # 4 images + 4 text, quote dropped
-<command> 173294   # regression — must stay 3,908 bytes
+<command> 4821   # the mixed case: 4 images, 4 text blocks, 1 dropped
+<command> 5107   # regression — output must stay 3,908 bytes
 ```
 
 They are expensive to rediscover: someone picked those IDs because they exercise
